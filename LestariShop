@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lestari Collection - Fashion Store</title>
+    <style>
+        :root {
+            --accent: #ff85c0; /* pink pastel */
+            --accent-2: #f9c0d9;
+            --accent-dark: #e55ba9;
+            --bg: #fff7fb;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --text: #111827;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --shadow: 0 8px 28px rgba(2, 6, 23, 0.06);
+            --shadow-hover: 0 12px 32px rgba(2, 6, 23, 0.12);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .hero {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            padding: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Cards & Animations */
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Buttons */
+        button {
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border-radius: 10px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: var(--text);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(0, 0, 0, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #34d399);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #fbbf24);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--error), #f87171);
+        }
+
+        /* Form Elements */
+        .label {
+            display: block;
+            margin: 12px 0 6px;
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 133, 192, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #fff, #fff7fb);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product:hover img {
+            transform: scale(1.05);
+        }
+
+        .product .info {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product h4 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .product p.price {
+            margin: 0 0 8px;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .product p.original-price {
+            text-decoration: line-through;
+            color: var(--muted);
+            font-size: 14px;
+            margin-right: 8px;
+        }
+
+        .product .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--error);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product p.desc {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .product .actions {
+            margin-top: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .product .btn-order {
+            flex: 1;
+        }
+
+        /* Size Selector */
+        .size-selector {
+            display: flex;
+            gap: 8px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+
+        .size-option {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .size-option:hover, .size-option.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Search & Filter */
+        .search-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .search-box input {
+            padding-left: 40px;
+        }
+
+        .filter-select {
+            min-width: 150px;
+        }
+
+        /* Cart */
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--error);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .cart-preview {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 320px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            padding: 16px;
+            z-index: 10;
+            display: none;
+            margin-top: 10px;
+        }
+
+        .cart-preview.show {
+            display: block;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f3f4f6;
+            font-weight: 600;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            background: white;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--error);
+        }
+
+        .notification i {
+            font-size: 20px;
+        }
+
+        .notification.success i {
+            color: var(--success);
+        }
+
+        .notification.error i {
+            color: var(--error);
+        }
+
+        /* Auto Save Indicator */
+        .auto-save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transform: translateY(100px);
+            transition: transform 0.3s ease;
+        }
+
+        .auto-save-indicator.show {
+            transform: translateY(0);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 133, 192, 0.2);
+            border-left: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-tab:hover, .category-tab.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .admin-tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .admin-tab.active {
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .order-item {
+            background: white;
+            padding: 15px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-processing {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Login Form */
+        .login-form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        /* Product Actions in Admin */
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .product-actions button {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        /* Discount Badge */
+        .discount-badge {
+            background: var(--error);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Utility Classes */
+        .small {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            color: var(--error);
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .success {
+            color: var(--success);
+        }
+
+        .footer-note {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            
+            .hero {
+                padding: 14px;
+            }
+            
+            .container {
+                padding: 12px;
+                margin: 16px auto;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-box, .filter-select {
+                min-width: 100%;
+            }
+            
+            .cart-preview {
+                width: 280px;
+                right: -20px;
+            }
+            
+            .nav-menu {
+                gap: 12px;
+            }
+            
+            .admin-tabs {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .product .actions {
+                flex-direction: column;
+            }
+            
+            .category-tabs {
+                justify-content: center;
+            }
+            
+            .order-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Auto Save Indicator -->
+    <div id="auto-save-indicator" class="auto-save-indicator">
+        <i class="fas fa-save"></i>
+        <span>Auto Saved</span>
+    </div>
+
+    <!-- Header -->
+    <header class="hero topbar">
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+            <div class="logo">
+                <i class="fas fa-tshirt"></i>
+                Lestari Collection
+            </div>
+            <div class="header-actions">
+                <div class="badge">Fashion Store</div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                    <div class="cart-preview" id="cart-preview">
+                        <h4>Keranjang Belanja</h4>
+                        <div id="cart-items"></div>
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <span id="cart-total-price">Rp 0</span>
+                        </div>
+                        <button class="btn-success" style="width: 100%; margin-top: 12px;">
+                            <i class="fas fa-credit-card"></i> Checkout
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-ghost" id="admin-toggle">
+                    <i class="fas fa-user-cog"></i> Admin
+                </button>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="nav-menu">
+                <a href="#" class="active">Semua Produk</a>
+                <a href="#">Pakaian Wanita</a>
+                <a href="#">Pakaian Pria</a>
+                <a href="#">Pakaian Anak</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="card" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; text-align: center;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 16px;">Fashion Terbaru Lestari Collection</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Temukan gaya terbaru dengan kualitas terbaik dan harga terjangkau</p>
+            <button class="btn-ghost" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3);">
+                <i class="fas fa-fire"></i> Lihat Koleksi Terbaru
+            </button>
+        </section>
+
+        <!-- Category Tabs -->
+        <section class="card">
+            <h2 style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-tags"></i> Kategori Fashion
+            </h2>
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">Semua</div>
+                <div class="category-tab" data-category="women">Pakaian Wanita</div>
+                <div class="category-tab" data-category="men">Pakaian Pria</div>
+                <div class="category-tab" data-category="kids">Pakaian Anak</div>
+            </div>
+        </section>
+
+        <!-- Search & Filter -->
+        <section class="card">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Cari produk fashion...">
+                </div>
+                <select class="filter-select" id="price-filter">
+                    <option value="">Semua Harga</option>
+                    <option value="0-100000">Rp 0 - 100.000</option>
+                    <option value="100000-300000">Rp 100.000 - 300.000</option>
+                    <option value="300000-500000">Rp 300.000 - 500.000</option>
+                    <option value="500000+">> Rp 500.000</option>
+                </select>
+                <select class="filter-select" id="size-filter">
+                    <option value="">Semua Ukuran</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+                <button id="reset-filters" class="btn-ghost">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="card">
+            <h2 style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-box-open"></i> Koleksi Fashion
+            </h2>
+            <p class="small">Pilih produk, pilih ukuran, lalu klik <strong>Pesan</strong>. Pesanan masuk ke admin secara realtime.</p>
+            
+            <div id="product-list" class="grid"></div>
+            <p id="product-empty" class="footer-note hidden">Belum ada produk. Cek kembali nanti.</p>
+            <div id="product-loading" class="spinner"></div>
+        </section>
+
+        <!-- Order Form -->
+        <section id="order-card" class="card hidden">
+            <h3 style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-shopping-bag"></i> Form Pesanan
+            </h3>
+            <form id="order-form">
+                <label>Nama Pemesan <input id="order-name" placeholder="Nama lengkap (wajib)" required /></label>
+                <label>No. WhatsApp <input id="order-wa" placeholder="Nomor WA (contoh: 62812...)" required /></label>
+                <label>Alamat Pengiriman <textarea id="order-address" placeholder="Alamat lengkap" required></textarea></label>
+                <label>Produk <input id="order-product" readonly /></label>
+                <label>Ukuran <input id="order-size" readonly /></label>
+                <label>Jumlah <input id="order-qty" type="number" min="1" value="1" required /></label>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i> Kirim Pesanan
+                    </button>
+                    <button type="button" id="order-cancel" class="btn-ghost">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </div>
+                <p id="order-msg" class="small"></p>
+            </form>
+        </section>
+
+        <!-- Admin Login -->
+        <section id="admin-login" class="login-form hidden">
+            <h2><i class="fas fa-lock"></i> Login Admin</h2>
+            <form id="login-form">
+                <label class="label">Username</label>
+                <input type="text" id="admin-username" placeholder="Masukkan username" required>
+                
+                <label class="label">Password</label>
+                <input type="password" id="admin-password" placeholder="Masukkan password" required>
+                
+                <button type="submit" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <p id="login-error" class="error hidden"></p>
+            </form>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin-panel" class="admin-panel hidden">
+            <div class="admin-header">
+                <h2><i class="fas fa-user-cog"></i> Panel Admin - Lestari Collection</h2>
+                <div>
+                    <span class="small">Halo, <strong id="admin-name">Admin</strong></span>
+                    <button id="admin-logout" class="btn-ghost" style="margin-left: 10px;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="dashboard">Dashboard</button>
+                <button class="admin-tab" data-tab="products">Kelola Produk</button>
+                <button class="admin-tab" data-tab="orders">Kelola Pesanan</button>
+                <button class="admin-tab" data-tab="discounts">Diskon</button>
+                <button class="admin-tab" data-tab="settings">Pengaturan</button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="admin-section active">
+                <h3>Dashboard Overview</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-products">0</div>
+                        <div class="stat-label">Total Produk</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-orders">0</div>
+                        <div class="stat-label">Pesanan Bulan Ini</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-revenue">Rp 0</div>
+                        <div class="stat-label">Pendapatan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="new-orders">0</div>
+                        <div class="stat-label">Pesanan Baru</div>
+                    </div>
+                </div>
+
+                <h4>Pesanan Terbaru</h4>
+                <div id="recent-orders">
+                    <!-- Orders will be populated here -->
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products-tab" class="admin-section">
+                <h3>Kelola Produk</h3>
+                <button class="btn-success" id="add-product-btn" style="margin-bottom: 15px;">
+                    <i class="fas fa-plus"></i> Tambah Produk Baru
+                </button>
+                
+                <div class="card" id="product-form-container">
+                    <h4 id="product-form-title">Tambah Produk Baru</h4>
+                    <form id="admin-product-form">
+                        <input type="hidden" id="product-id">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label class="label">Nama Produk</label>
+                                <input type="text" id="admin-product-name" required>
+                            </div>
+                            <div>
+                                <label class="label">Harga</label>
+                                <input type="number" id="admin-product-price" required>
+                            </div>
+                        </div>
+                        <label class="label">Deskripsi</label>
+                        <textarea id="admin-product-desc"></textarea>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label class="label">Kategori</label>
+                                <select id="admin-product-category">
+                                    <option value="women">Pakaian Wanita</option>
+                                    <option value="men">Pakaian Pria</option>
+                                    <option value="kids">Pakaian Anak</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="label">Stok</label>
+                                <input type="number" id="admin-product-stock" value="0">
+                            </div>
+                            <div>
+                                <label class="label">Diskon (%)</label>
+                                <input type="number" id="admin-product-discount" min="0" max="100" value="0">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label class="label">Ukuran (pisahkan koma)</label>
+                                <input type="text" id="admin-product-sizes" placeholder="S,M,L,XL">
+                            </div>
+                            <div>
+                                <label class="label">Gambar Produk (URL)</label>
+                                <input type="text" id="admin-product-image" placeholder="https://example.com/image.jpg">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button type="submit" class="btn-success">
+                                <i class="fas fa-save"></i> Simpan Produk
+                            </button>
+                            <button type="button" id="cancel-product" class="btn-ghost">
+                                <i class="fas fa-times"></i> Batal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <h4 style="margin-top: 20px;">Daftar Produk</h4>
+                <div id="admin-product-list" class="grid"></div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab" class="admin-section">
+                <h3>Kelola Pesanan</h3>
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="order-search" placeholder="Cari pesanan...">
+                    </div>
+                    <select class="filter-select" id="order-status-filter">
+                        <option value="">Semua Status</option>
+                        <option value="new">Baru</option>
+                        <option value="processing">Diproses</option>
+                        <option value="completed">Selesai</option>
+                    </select>
+                </div>
+
+                <div id="admin-orders-list">
+                    <!-- Orders will be populated here -->
+                </div>
+            </div>
+
+            <!-- Discounts Tab -->
+            <div id="discounts-tab" class="admin-section">
+                <h3>Kelola Diskon</h3>
+                <div class="card">
+                    <h4>Buat Diskon Baru</h4>
+                    <form id="discount-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label class="label">Kode Diskon</label>
+                                <input type="text" id="discount-code" placeholder="CONTOH10" required>
+                            </div>
+                            <div>
+                                <label class="label">Persentase Diskon (%)</label>
+                                <input type="number" id="discount-percentage" min="1" max="100" required>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label class="label">Tanggal Mulai</label>
+                                <input type="date" id="discount-start" required>
+                            </div>
+                            <div>
+                                <label class="label">Tanggal Berakhir</label>
+                                <input type="date" id="discount-end" required>
+                            </div>
+                        </div>
+                        <label class="label">Produk yang Berlaku (kosongkan untuk semua produk)</label>
+                        <select id="discount-products" multiple>
+                            <!-- Products will be populated here -->
+                        </select>
+                        <button type="submit" class="btn-success" style="margin-top: 15px;">
+                            <i class="fas fa-tag"></i> Buat Diskon
+                        </button>
+                    </form>
+                </div>
+
+                <h4 style="margin-top: 20px;">Daftar Diskon Aktif</h4>
+                <div id="discounts-list">
+                    <!-- Discounts will be populated here -->
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="admin-section">
+                <h3>Pengaturan Toko</h3>
+                <div class="card">
+                    <h4>Informasi Toko</h4>
+                    <form id="store-settings">
+                        <label class="label">Nama Toko</label>
+                        <input type="text" id="store-name" value="Lestari Collection">
+                        
+                        <label class="label">Deskripsi Toko</label>
+                        <textarea id="store-description">Toko fashion online dengan berbagai pilihan pakaian berkualitas untuk wanita, pria, dan anak-anak.</textarea>
+                        
+                        <label class="label">Nomor WhatsApp</label>
+                        <input type="text" id="store-whatsapp" value="+6281234567890">
+                        
+                        <label class="label">Alamat Toko</label>
+                        <textarea id="store-address">Jawa Timur, Magetan, Plaosan bulugunung,buket Rt9/Rw1</textarea>
+                        
+                        <button type="submit" class="btn-success" style="margin-top: 15px;">
+                            <i class="fas fa-save"></i> Simpan Pengaturan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="card">
+            <h2 style="text-align: center; margin-bottom: 30px;">Mengapa Berbelanja di Lestari Collection?</h2>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="center">
+                    <i class="fas fa-tshirt" style="font-size: 40px; color: var(--accent); margin-bottom: 16px;"></i>
+                    <h3>Kualitas Premium</h3>
+                    <p class="small">Bahan berkualitas dengan jahitan rapi</p>
+                </div>
+                <div class="center">
+                    <i class="fas fa-shipping-fast" style="font-size: 40px; color: var(--accent); margin-bottom: 16px;"></i>
+                    <h3>Gratis Ongkir</h3>
+                    <p class="small">Untuk pembelian di atas Rp 10.000</p>
+                </div>
+                <div class="center">
+                    <i class="fas fa-undo-alt" style="font-size: 40px; color: var(--accent); margin-bottom: 16px;"></i>
+                    <h3>Pengembalian</h3>
+                    <p class="small">Garansi 4 hari pengembalian</p>
+                </div>
+                <div class="center">
+                    <i class="fas fa-ruler-combined" style="font-size: 40px; color: var(--accent); margin-bottom: 16px;"></i>
+                    <h3>Semua Ukuran</h3>
+                    <p class="small">Tersedia dari ukuran S sampai XXL</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Lestari Collection</h3>
+                <p>Toko fashion online dengan berbagai pilihan pakaian berkualitas untuk wanita, pria, dan anak-anak.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak Kami</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jawa Timur, Magetan, Plaosan bulugunung, buket Rt9/Rw1</p>
+                <p><i class="fas fa-phone"></i> +62 856-4957-2599</p>
+                <p><i class="fas fa-envelope"></i> lestarimagetan49@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kategori</h3>
+                <a href="#"><i class="fas fa-chevron-right"></i> Pakaian Wanita</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Pakaian Pria</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Pakaian Anak</a>
+            </div>
+            <div class="footer-section">
+                <h3>Ikuti Kami</h3>
+                <div style="display: flex; gap: 16px; margin-top: 12px;">
+                    <a href="#" style="font-size: 20px;"><i class="fab fa-instagram">
+                    </i></a>
+                    <a href="#" style="font-size: 20px;"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" style="font-size: 20px;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Lestari Collection. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong id="notification-title">Sukses!</strong>
+            <p id="notification-message">Pesan berhasil dikirim</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const productList = document.getElementById('product-list');
+            const productEmpty = document.getElementById('product-empty');
+            const productLoading = document.getElementById('product-loading');
+            const orderCard = document.getElementById('order-card');
+            const orderForm = document.getElementById('order-form');
+            const orderMsg = document.getElementById('order-msg');
+            const searchInput = document.getElementById('search-input');
+            const priceFilter = document.getElementById('price-filter');
+            const sizeFilter = document.getElementById('size-filter');
+            const resetFilters = document.getElementById('reset-filters');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const cartIcon = document.getElementById('cart-icon');
+            const cartPreview = document.getElementById('cart-preview');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            const cartCount = document.querySelector('.cart-count');
+            const notification = document.getElementById('notification');
+            const notificationTitle = document.getElementById('notification-title');
+            const notificationMessage = document.getElementById('notification-message');
+            const autoSaveIndicator = document.getElementById('auto-save-indicator');
+            
+            // Admin elements
+            const adminPanel = document.getElementById('admin-panel');
+            const adminLogin = document.getElementById('admin-login');
+            const adminToggle = document.getElementById('admin-toggle');
+            const loginForm = document.getElementById('login-form');
+            const adminLogout = document.getElementById('admin-logout');
+            const adminTabs = document.querySelectorAll('.admin-tab');
+            const adminSections = document.querySelectorAll('.admin-section');
+            const loginError = document.getElementById('login-error');
+            const adminProductForm = document.getElementById('admin-product-form');
+            const addProductBtn = document.getElementById('add-product-btn');
+            const cancelProduct = document.getElementById('cancel-product');
+            const productFormContainer = document.getElementById('product-form-container');
+            const productFormTitle = document.getElementById('product-form-title');
+
+            // State management
+            let products = [];
+            let cart = [];
+            let filteredProducts = [];
+            let selectedProduct = null;
+            let selectedSize = null;
+            let isAdminLoggedIn = false;
+            let editingProductId = null;
+            let autoSaveTimeout = null;
+
+            // Admin credentials (updated as requested)
+            const ADMIN_CREDENTIALS = {
+                username: 'Lestari',
+                password: 'lestarishop_'
+            };
+
+            // Auto save function
+            function autoSave() {
+                if (autoSaveTimeout) {
+                    clearTimeout(autoSaveTimeout);
+                }
+                
+                autoSaveTimeout = setTimeout(() => {
+                    // Save products to localStorage
+                    localStorage.setItem('lestari_products', JSON.stringify(products));
+                    localStorage.setItem('lestari_cart', JSON.stringify(cart));
+                    
+                    // Show auto save indicator
+                    autoSaveIndicator.classList.add('show');
+                    setTimeout(() => {
+                        autoSaveIndicator.classList.remove('show');
+                    }, 2000);
+                    
+                    console.log('Data tersimpan otomatis');
+                }, 2000); // Save after 2 seconds of inactivity
+            }
+
+            // Load saved data
+            function loadSavedData() {
+                const savedProducts = localStorage.getItem('lestari_products');
+                const savedCart = localStorage.getItem('lestari_cart');
+                
+                if (savedProducts) {
+                    products = JSON.parse(savedProducts);
+                    console.log('Produk dimuat dari penyimpanan:', products.length, 'produk');
+                }
+                
+                if (savedCart) {
+                    cart = JSON.parse(savedCart);
+                    updateCartUI();
+                    console.log('Keranjang dimuat dari penyimpanan:', cart.length, 'item');
+                }
+            }
+
+            // Show notification
+            function showNotification(title, message, type = 'success') {
+                notification.className = `notification ${type}`;
+                notificationTitle.textContent = title;
+                notificationMessage.textContent = message;
+                
+                const icon = notification.querySelector('i');
+                icon.className = type === 'success' ? 'fas fa-check-circle' : 
+                                type === 'error' ? 'fas fa-exclamation-circle' : 
+                                'fas fa-exclamation-triangle';
+                
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 4000);
+            }
+
+            // Toggle cart preview
+            cartIcon.addEventListener('click', function(e) {
+                e.stopPropagation();
+                cartPreview.classList.toggle('show');
+            });
+
+            // Close cart when clicking outside
+            document.addEventListener('click', function() {
+                cartPreview.classList.remove('show');
+            });
+
+            // Admin toggle
+            adminToggle.addEventListener('click', function() {
+                if (isAdminLoggedIn) {
+                    adminPanel.classList.toggle('hidden');
+                    if (!adminPanel.classList.contains('hidden')) {
+                        window.scrollTo({top: adminPanel.offsetTop - 100, behavior: 'smooth'});
+                    }
+                } else {
+                    adminLogin.classList.remove('hidden');
+                    window.scrollTo({top: adminLogin.offsetTop - 100, behavior: 'smooth'});
+                }
+            });
+
+            // Admin login
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('admin-username').value;
+                const password = document.getElementById('admin-password').value;
+                
+                if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                    isAdminLoggedIn = true;
+                    adminLogin.classList.add('hidden');
+                    adminPanel.classList.remove('hidden');
+                    showNotification('Login Berhasil', 'Selamat datang di panel admin!');
+                    updateAdminStats();
+                    loadAdminProducts();
+                    window.scrollTo({top: adminPanel.offsetTop - 100, behavior: 'smooth'});
+                } else {
+                    loginError.textContent = 'Username atau password salah!';
+                    loginError.classList.remove('hidden');
+                }
+            });
+
+            // Admin logout
+            adminLogout.addEventListener('click', function() {
+                isAdminLoggedIn = false;
+                adminPanel.classList.add('hidden');
+                showNotification('Logout Berhasil', 'Anda telah logout dari panel admin');
+            });
+
+            // Admin tabs
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Remove active class from all tabs and sections
+                    adminTabs.forEach(t => t.classList.remove('active'));
+                    adminSections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding section
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                    
+                    // Load data for the tab if needed
+                    if (tabId === 'products') {
+                        loadAdminProducts();
+                    } else if (tabId === 'orders') {
+                        loadAdminOrders();
+                    } else if (tabId === 'discounts') {
+                        loadDiscounts();
+                    }
+                });
+            });
+
+            // Add product button
+            addProductBtn.addEventListener('click', function() {
+                editingProductId = null;
+                adminProductForm.reset();
+                productFormTitle.textContent = 'Tambah Produk Baru';
+                productFormContainer.classList.remove('hidden');
+            });
+
+            // Cancel product form
+            cancelProduct.addEventListener('click', function() {
+                productFormContainer.classList.add('hidden');
+                editingProductId = null;
+            });
+
+            // Admin product form submission
+            adminProductForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const productData = {
+                    id: editingProductId || 'prod_' + Date.now(),
+                    name: document.getElementById('admin-product-name').value,
+                    price: parseInt(document.getElementById('admin-product-price').value),
+                    desc: document.getElementById('admin-product-desc').value,
+                    category: document.getElementById('admin-product-category').value,
+                    stock: parseInt(document.getElementById('admin-product-stock').value) || 0,
+                    discount: parseInt(document.getElementById('admin-product-discount').value) || 0,
+                    sizes: document.getElementById('admin-product-sizes').value.split(',').map(s => s.trim()),
+                    photo: document.getElementById('admin-product-image').value || 'https://via.placeholder.com/400x300?text=No+Image'
+                };
+                
+                if (editingProductId) {
+                    // Update existing product
+                    const index = products.findIndex(p => p.id === editingProductId);
+                    if (index !== -1) {
+                        products[index] = {...products[index], ...productData};
+                        showNotification('Produk Diperbarui', `${productData.name} berhasil diperbarui`);
+                    }
+                } else {
+                    // Add new product
+                    products.push(productData);
+                    showNotification('Produk Ditambahkan', `${productData.name} berhasil ditambahkan`);
+                }
+                
+                // Update UI and trigger auto save
+                renderProducts();
+                loadAdminProducts();
+                productFormContainer.classList.add('hidden');
+                editingProductId = null;
+                autoSave();
+            });
+
+            // Auto save on form changes
+            document.querySelectorAll('#admin-product-form input, #admin-product-form textarea, #admin-product-form select').forEach(element => {
+                element.addEventListener('input', autoSave);
+            });
+
+            // Update admin statistics
+            function updateAdminStats() {
+                document.getElementById('total-products').textContent = products.length;
+                document.getElementById('total-orders').textContent = '0';
+                document.getElementById('total-revenue').textContent = 'Rp 0';
+                document.getElementById('new-orders').textContent = '0';
+            }
+
+            // Load products for admin
+            function loadAdminProducts() {
+                const adminProductList = document.getElementById('admin-product-list');
+                adminProductList.innerHTML = '';
+                
+                products.forEach(product => {
+                    const productElement = document.createElement('div');
+                    productElement.className = 'product card';
+                    productElement.innerHTML = `
+                        <img src="${product.photo}" alt="${product.name}">
+                        <div class="info">
+                            <h4>${product.name}</h4>
+                            <p class="price">
+                                ${product.discount > 0 ? `
+                                    <span class="original-price">Rp ${product.price.toLocaleString()}</span>
+                                    Rp ${(product.price * (100 - product.discount) / 100).toLocaleString()}
+                                ` : `Rp ${product.price.toLocaleString()}`}
+                            </p>
+                            ${product.discount > 0 ? `<div class="discount-badge">${product.discount}% OFF</div>` : ''}
+                            <p class="desc">${product.desc}</p>
+                            <p class="small">Kategori: ${getCategoryName(product.category)}</p>
+                            <p class="small">Stok: ${product.stock}</p>
+                            <div class="product-actions">
+                                <button class="btn-warning" onclick="editProduct('${product.id}')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn-danger" onclick="deleteProduct('${product.id}')">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    adminProductList.appendChild(productElement);
+                });
+            }
+
+            // Edit product function (global for onclick)
+            window.editProduct = function(productId) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                
+                editingProductId = productId;
+                document.getElementById('product-id').value = productId;
+                document.getElementById('admin-product-name').value = product.name;
+                document.getElementById('admin-product-price').value = product.price;
+                document.getElementById('admin-product-desc').value = product.desc;
+                document.getElementById('admin-product-category').value = product.category;
+                document.getElementById('admin-product-stock').value = product.stock;
+                document.getElementById('admin-product-discount').value = product.discount || 0;
+                document.getElementById('admin-product-sizes').value = product.sizes.join(', ');
+                document.getElementById('admin-product-image').value = product.photo;
+                
+                productFormTitle.textContent = 'Edit Produk';
+                productFormContainer.classList.remove('hidden');
+                window.scrollTo({top: productFormContainer.offsetTop - 100, behavior: 'smooth'});
+            };
+
+            // Delete product function (global for onclick)
+            window.deleteProduct = function(productId) {
+                if (confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+                    products = products.filter(p => p.id !== productId);
+                    renderProducts();
+                    loadAdminProducts();
+                    showNotification('Produk Dihapus', 'Produk berhasil dihapus');
+                    autoSave();
+                }
+            };
+
+            // Get category name
+            function getCategoryName(category) {
+                const categories = {
+                    'women': 'Pakaian Wanita',
+                    'men': 'Pakaian Pria',
+                    'kids': 'Pakaian Anak'
+                };
+                return categories[category] || category;
+            }
+
+            // Load admin orders
+            function loadAdminOrders() {
+                const adminOrdersList = document.getElementById('admin-orders-list');
+                // In a real app, this would fetch from a database
+                adminOrdersList.innerHTML = `
+                    <div class="order-item">
+                        <div>
+                            <strong>Dress Floral Wanita - M</strong>
+                            <p class="small">Nama: Sari - WA: 08123456789</p>
+                            <p class="small">Alamat: Jl. Contoh No. 123, Jakarta</p>
+                        </div>
+                        <div>
+                            <span class="order-status status-new">Baru</span>
+                            <p class="small">12Nov 2025</p>
+                            <button class="btn-ghost" style="margin-top: 5px;">
+                                <i class="fas fa-edit"></i> Ubah Status
+                            </button>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div>
+                            <strong>Kemeja Pria - L</strong>
+                            <p class="small">Nama: Budi - WA: 08198765432</p>
+                            <p class="small">Alamat: Jl. Sample No. 456, Bandung</p>
+                        </div>
+                        <div>
+                            <span class="order-status status-processing">Diproses</span>
+                            <p class="small">11 Nov 2023</p>
+                            <button class="btn-ghost" style="margin-top: 5px;">
+                                <i class="fas fa-edit"></i> Ubah Status
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Load discounts
+            function loadDiscounts() {
+                const discountsList = document.getElementById('discounts-list');
+                // In a real app, this would fetch from a database
+                discountsList.innerHTML = `
+                    <div class="card">
+                        <h4>DISKON10</h4>
+                        <p class="small">Diskon 10% untuk semua produk</p>
+                        <p class="small">Berlaku hingga: 30 November 2023</p>
+                        <div class="product-actions">
+                            <button class="btn-warning">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn-danger">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Update cart UI
+            function updateCartUI() {
+                cartItems.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<p class="small center">Keranjang belanja kosong</p>';
+                    cartCount.textContent = '0';
+                    cartTotalPrice.textContent = 'Rp 0';
+                    return;
+                }
+                
+                let total = 0;
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <img src="${item.photo || 'https://via.placeholder.com/300x200?text=No+Image'}" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="small">Ukuran: ${item.size}</div>
+                            <div class="cart-item-price">Rp ${item.price.toLocaleString()} x ${item.quantity}</div>
+                            <div style="display: flex; gap: 8px; margin-top: 8px;">
+                                <button class="btn-ghost" style="padding: 4px 8px; font-size: 12px;" onclick="changeQuantity('${item.id}', -1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button class="btn-ghost" style="padding: 4px 8px; font-size: 12px;" onclick="changeQuantity('${item.id}', 1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn-ghost" style="padding: 4px 8px; font-size: 12px; color: var(--error);" onclick="removeFromCart('${item.id}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartTotalPrice.textContent = `Rp ${total.toLocaleString()}`;
+            }
+
+            // Add to cart function (global for onclick)
+            window.addToCart = function(productId, size) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                
+                if (!size) {
+                    showNotification('Pilih Ukuran', 'Silakan pilih ukuran terlebih dahulu', 'error');
+                    return;
+                }
+                
+                const existingItem = cart.find(item => item.id === productId && item.size === size);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    // Calculate final price with discount
+                    const finalPrice = product.discount > 0 ? 
+                        product.price * (100 - product.discount) / 100 : 
+                        product.price;
+                    
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: finalPrice,
+                        photo: product.photo,
+                        size: size,
+                        quantity: 1
+                    });
+                }
+                
+                updateCartUI();
+                showNotification('Ditambahkan ke Keranjang', `${product.name} (${size}) telah ditambahkan ke keranjang`);
+                autoSave();
+                
+                // Add pulse animation to cart icon
+                cartIcon.style.animation = 'pulse 0.5s ease';
+                setTimeout(() => {
+                    cartIcon.style.animation = '';
+                }, 500);
+            }
+
+            // Change quantity function (global for onclick)
+            window.changeQuantity = function(productId, change) {
+                const item = cart.find(item => item.id === productId);
+                if (!item) return;
+                
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                    autoSave();
+                }
+            }
+
+            // Remove from cart function (global for onclick)
+            window.removeFromCart = function(productId) {
+                cart = cart.filter(item => item.id !== productId);
+                updateCartUI();
+                showNotification('Dihapus dari Keranjang', 'Produk telah dihapus dari keranjang', 'warning');
+                autoSave();
+            }
+
+            // Load products
+            function loadProducts() {
+                productList.innerHTML = '';
+                productLoading.classList.remove('hidden');
+                
+                // If no products in localStorage, load sample data
+                if (products.length === 0) {
+                    setTimeout(() => {
+                        products = [
+                            {
+                                id: '1',
+                                name: 'Dress Floral Wanita',
+                                price: 189000,
+                                desc: 'Dress dengan motif floral yang elegan, cocok untuk berbagai acara',
+                                stock: 15,
+                                photo: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                                category: 'women',
+                                sizes: ['S', 'M', 'L', 'XL'],
+                                discount: 10
+                            },
+                            {
+                                id: '2',
+                                name: 'Kemeja Pria Formal',
+                                price: 245000,
+                                desc: 'Kemeja pria formal dengan bahan katun premium, nyaman dipakai seharian',
+                                stock: 12,
+                                photo: 'https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                                category: 'men',
+                                sizes: ['M', 'L', 'XL', 'XXL'],
+                                discount: 0
+                            },
+                            {
+                                id: '3',
+                                name: 'Setelan Anak Laki-Laki',
+                                price: 125000,
+                                desc: 'Setelan anak laki-laki dengan bahan nyaman dan desain lucu',
+                                stock: 20,
+                                photo: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                                category: 'kids',
+                                sizes: ['S (4-6)', 'M (7-9)', 'L (10-12)'],
+                                discount: 15
+                            },
+                            {
+                                id: '4',
+                                name: 'Blazer Wanita Kantoran',
+                                price: 325000,
+                                desc: 'Blazer wanita untuk tampilan profesional di kantor atau acara formal',
+                                stock: 8,
+                                photo: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                                category: 'women',
+                                sizes: ['S', 'M', 'L'],
+                                discount: 0
+                            },
+                            {
+                                id: '5',
+                                name: 'Celana Chino Pria',
+                                price: 195000,
+                                desc: 'Celana chino pria dengan bahan twill yang nyaman dan trendy',
+                                stock: 18,
+                                photo: 'https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                                category: 'men',
+                                sizes: ['M', 'L', 'XL', 'XXL'],
+                                discount: 5
+                            },
+                            {
+                                id: '6',
+                                name: 'Gaun Anak Perempuan',
+                                price: 145000,
+                                desc: 'Gaun anak perempuan dengan motif bunga yang cantik dan bahan nyaman',
+                                stock: 15,
+                                photo: 'https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                                category: 'kids',
+                                sizes: ['S (4-6)', 'M (7-9)', 'L (10-12)'],
+                                discount: 20
+                            }
+                        ];
+                        
+                        filteredProducts = [...products];
+                        renderProducts();
+                        productLoading.classList.add('hidden');
+                    }, 500);
+                } else {
+                    // Use products from localStorage
+                    filteredProducts = [...products];
+                    renderProducts();
+                    productLoading.classList.add('hidden');
+                }
+            }
+
+            // Render products to the page
+            function renderProducts() {
+                productList.innerHTML = '';
+                
+                if (filteredProducts.length === 0) {
+                    productEmpty.classList.remove('hidden');
+                    return;
+                }
+                
+                productEmpty.classList.add('hidden');
+                
+                filteredProducts.forEach(product => {
+                    const finalPrice = product.discount > 0 ? 
+                        product.price * (100 - product.discount) / 100 : 
+                        product.price;
+                    
+                    const el = document.createElement('div');
+                    el.className = 'product card';
+                    
+                    // Generate size options
+                    let sizeOptions = '';
+                    if (product.sizes && product.sizes.length > 0) {
+                        sizeOptions = `
+                            <div class="size-selector">
+                                ${product.sizes.map(size => `
+                                    <div class="size-option" data-size="${size}">${size}</div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                    
+                    el.innerHTML = `
+                        <img src="${product.photo || 'https://via.placeholder.com/400x300?text=No+Image'}" alt="${product.name}">
+                        ${product.discount > 0 ? `<div class="discount-badge">${product.discount}% OFF</div>` : ''}
+                        <div class="info">
+                            <h4>${product.name}</h4>
+                            <p class="price">
+                                ${product.discount > 0 ? `
+                                    <span class="original-price">Rp ${product.price.toLocaleString()}</span>
+                                    Rp ${finalPrice.toLocaleString()}
+                                ` : `Rp ${product.price.toLocaleString()}`}
+                            </p>
+                            <p class="desc">${product.desc || ''}</p>
+                            ${sizeOptions}
+                            <p class="small">Stok: ${product.stock || 'n/a'}</p>
+                            <div class="actions">
+                                <button class="btn-order" onclick="addToCart('${product.id}', getSelectedSize('${product.id}'))">
+                                    <i class="fas fa-cart-plus"></i> Keranjang
+                                </button>
+                                <button class="btn-ghost btn-quick-order" data-id="${product.id}" data-name="${product.name}" data-stock="${product.stock || 0}">
+                                    <i class="fas fa-shopping-bag"></i> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    productList.appendChild(el);
+                });
+                
+                attachSizeSelectors();
+                attachOrderButtons();
+            }
+
+            // Attach size selectors
+            function attachSizeSelectors() {
+                document.querySelectorAll('.size-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove active class from siblings
+                        const siblings = this.parentElement.querySelectorAll('.size-option');
+                        siblings.forEach(sib => sib.classList.remove('active'));
+                        
+                        // Add active class to clicked option
+                        this.classList.add('active');
+                    });
+                });
+            }
+
+            // Get selected size for a product
+            window.getSelectedSize = function(productId) {
+                const productElement = document.querySelector(`.btn-quick-order[data-id="${productId}"]`).closest('.product');
+                const selectedSize = productElement.querySelector('.size-option.active');
+                return selectedSize ? selectedSize.dataset.size : null;
+            }
+
+            // Filter products based on search and filters
+            function filterProducts() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const priceRange = priceFilter.value;
+                const size = sizeFilter.value;
+                const activeCategory = document.querySelector('.category-tab.active').dataset.category;
+                
+                filteredProducts = products.filter(product => {
+                    // Search filter
+                    const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                         (product.desc && product.desc.toLowerCase().includes(searchTerm));
+                    
+                    // Category filter
+                    const matchesCategory = activeCategory === 'all' || product.category === activeCategory;
+                    
+                    // Price filter
+                    let matchesPrice = true;
+                    if (priceRange) {
+                        const finalPrice = product.discount > 0 ? 
+                            product.price * (100 - product.discount) / 100 : 
+                            product.price;
+                            
+                        if (priceRange === '0-100000') {
+                            matchesPrice = finalPrice <= 100000;
+                        } else if (priceRange === '100000-300000') {
+                            matchesPrice = finalPrice >= 100000 && finalPrice <= 300000;
+                        } else if (priceRange === '300000-500000') {
+                            matchesPrice = finalPrice >= 300000 && finalPrice <= 500000;
+                        } else if (priceRange === '500000+') {
+                            matchesPrice = finalPrice > 500000;
+                        }
+                    }
+                    
+                    // Size filter
+                    let matchesSize = true;
+                    if (size && product.sizes) {
+                        matchesSize = product.sizes.includes(size);
+                    }
+                    
+                    return matchesSearch && matchesCategory && matchesPrice && matchesSize;
+                });
+                
+                renderProducts();
+            }
+
+            // Attach order buttons
+            function attachOrderButtons() {
+                document.querySelectorAll('.btn-quick-order').forEach(function(btn) {
+                    btn.addEventListener('click', function(ev) {
+                        const id = ev.target.closest('button').dataset.id;
+                        const name = ev.target.closest('button').dataset.name;
+                        const stock = Number(ev.target.closest('button').dataset.stock || 0);
+                        
+                        selectedProduct = products.find(p => p.id === id);
+                        selectedSize = getSelectedSize(id);
+                        
+                        if (!selectedSize && selectedProduct.sizes && selectedProduct.sizes.length > 0) {
+                            showNotification('Pilih Ukuran', 'Silakan pilih ukuran terlebih dahulu', 'error');
+                            return;
+                        }
+                        
+                        document.getElementById('order-product').value = name;
+                        document.getElementById('order-size').value = selectedSize || 'One Size';
+                        document.getElementById('order-qty').max = stock || 9999;
+                        orderCard.classList.remove('hidden');
+                        window.scrollTo({top: orderCard.offsetTop - 100, behavior: 'smooth'});
+                    });
+                });
+            }
+
+            // Order form submission
+            orderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                orderMsg.innerText = 'Mengirim pesanan...';
+                
+                // Simulate order submission
+                setTimeout(() => {
+                    orderMsg.innerHTML = '<span class="success">Pesanan berhasil terkirim. Terima kasih!</span>';
+                    orderForm.reset();
+                    
+                    setTimeout(() => {
+                        orderCard.classList.add('hidden');
+                        orderMsg.innerText = '';
+                    }, 3000);
+                    
+                    showNotification('Pesanan Berhasil', 'Pesanan Anda telah berhasil dikirim', 'success');
+                }, 1500);
+            });
+
+            // Cancel order
+            document.getElementById('order-cancel').addEventListener('click', function() {
+                orderForm.reset();
+                orderCard.classList.add('hidden');
+                orderMsg.innerText = '';
+            });
+
+            // Category tab click handlers
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    filterProducts();
+                });
+            });
+
+            // Event listeners for filters
+            searchInput.addEventListener('input', filterProducts);
+            priceFilter.addEventListener('change', filterProducts);
+            sizeFilter.addEventListener('change', filterProducts);
+            resetFilters.addEventListener('click', function() {
+                searchInput.value = '';
+                priceFilter.value = '';
+                sizeFilter.value = '';
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('.category-tab[data-category="all"]').classList.add('active');
+                filterProducts();
+            });
+
+            // Initialize
+            loadSavedData();
+            loadProducts();
+            updateCartUI();
+            
+            // Hide product form initially
+            productFormContainer.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
